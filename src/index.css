@@ -5,9 +5,14 @@
   --font-display: "Outfit", sans-serif;
   --font-accent: "Space Grotesk", sans-serif;
   
-  --color-brand-gold: #ffaa00;
-  --color-brand-neon: #00ffcc;
-  --color-brand-dark: #050505;
+ --color-brand-primary: #FFC72C;
+  --color-brand-secondary: #FFD84D;
+  --color-brand-accent: #FFB800;
+  --color-brand-dark: #0a0f1a;
+  --color-brand-surface: rgba(17, 24, 39, 0.55);
+  --color-brand-surface-light: rgba(31, 41, 55, 0.65);
+  --color-brand-light: #F9FAFB;
+  --color-brand-success: #22C55E;
 }
 
 /* Base style resets and customizations */
