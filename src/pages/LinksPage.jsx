@@ -27,30 +27,39 @@ export default function LinksPage() {
 
   // CREATE
   async function addLink() {
-    if (!title || !url) return;
+  console.log("ADD BUTTON CLICKED");
 
-    const { error } = await supabase
-      .from("links")
-      .insert([
-        {
-          title,
-          url,
-          description: "New link",
-          category: "General",
-          addedBy: "admin@callboxinc.com",
-        },
-      ]);
-
-    if (error) {
-      console.error(error);
-      return;
-    }
-
-    setTitle("");
-    setUrl("");
-
-    fetchLinks();
+  if (!title || !url) {
+    alert("Missing title or url");
+    return;
   }
+
+  const { data, error } = await supabase
+    .from("links")
+    .insert([
+      {
+        title,
+        url,
+        description: "New link",
+        category: "General",
+        addedBy: "admin@callboxinc.com",
+      },
+    ])
+    .select();
+
+  console.log("DATA:", data);
+  console.log("ERROR:", error);
+
+  if (error) {
+    alert(error.message);
+    return;
+  }
+
+  setTitle("");
+  setUrl("");
+
+  fetchLinks();
+}
 
   // UPDATE
   async function updateLink(id) {
